@@ -505,6 +505,7 @@ async function actualizarDatos(){
 }
 setInterval(actualizarDatos,1000); actualizarDatos();
 </script>
+<script src="chatbot_widget.js"></script>
 </body>
 </html>
 """
