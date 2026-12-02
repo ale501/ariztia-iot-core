@@ -2,20 +2,18 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Dependencias del sistema necesarias para OpenCV
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1 \
-    libglib2.0-0 \
-    && rm -rf /var/lib/apt/lists/*
-
-# Instalar dependencias Python
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Instalar dependencias Python del servidor de monitoreo (app_ariztia.py)
+RUN pip install --no-cache-dir \
+    Flask==3.1.3 \
+    prometheus_client==0.26.0 \
+    requests==2.34.2 \
+    Werkzeug==3.1.9 \
+    psycopg2-binary
 
 # Copiar archivos del proyecto
 COPY . .
 
-EXPOSE 5001 5000 8000
+EXPOSE 5001
 
-# Por defecto arranca el servicio de monitoreo
+# Arranca el servicio de monitoreo
 CMD ["python", "app_ariztia.py"]

@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+dataset_pollitos/
+.git/
+.vscode/
+.env
+*.exe
+prometheus-*/
+grafana-*/
